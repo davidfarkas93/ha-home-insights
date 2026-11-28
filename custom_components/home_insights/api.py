@@ -11,6 +11,7 @@ from homeassistant.exceptions import HomeAssistantError, Unauthorized
 from homeassistant.helpers import config_validation as cv
 
 from .const import DOMAIN
+from .maintenance import maintenance_counts
 from .models import previous_day
 
 
@@ -78,6 +79,36 @@ async def async_setup(hass: HomeAssistant) -> None:
         "get_daily_facts",
         get_daily_facts,
         schema=vol.Schema({vol.Optional("date"): cv.string, vol.Optional("policy_id"): cv.string}),
+        supports_response=SupportsResponse.ONLY,
+    )
+
+    async def get_maintenance_summary(call: ServiceCall):
+        await _require_admin(hass, call)
+        owner = coordinator(hass)
+        policy_id = call.data["policy_id"]
+        try:
+            snapshot = await owner.attention.read(policy_id, hass.config.language)
+            return await owner.execute(
+                maintenance_counts,
+                owner.journal.db,
+                policy_id,
+                snapshot["rows"],
+                set(call.data["home_rules"]),
+                time.time(),
+            )
+        except (ValueError, RuntimeError) as error:
+            raise HomeAssistantError(str(error)) from error
+
+    hass.services.async_register(
+        DOMAIN,
+        "get_maintenance_summary",
+        get_maintenance_summary,
+        schema=vol.Schema(
+            {
+                vol.Required("policy_id"): cv.string,
+                vol.Required("home_rules"): [cv.string],
+            }
+        ),
         supports_response=SupportsResponse.ONLY,
     )
 
