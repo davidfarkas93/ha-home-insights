@@ -3,7 +3,7 @@
 This is a Home Assistant custom integration. It runs inside Core; do not add
 a separate daemon, Docker service, Node runtime or HA access token.
 
-Use the personal Git identity and `github.com-personal` SSH host for this repository.
+Verify the intended personal Git identity and origin before pushing. Use Python 3.14.2 and `uv sync --frozen --dev` for a fresh checkout.
 Keep household entity IDs, addresses, rules, private snapshots and credentials out of Git.
 
 Read README.md and docs/architecture.md before changing source semantics.
