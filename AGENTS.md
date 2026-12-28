@@ -26,3 +26,9 @@ Before committing: `uv run ruff check .`, `uv run ruff format --check .`,
 `uv run pytest`, and `uv run python scripts/package.py`.
 Tests use HA 2026.11.1 directly and never contact the production HA or real devices.
 Production installation and a Core restart are separate from a passing local test run.
+
+## Editor tasks
+
+Open Zed’s task picker and run `Verify` for the standard check. The command source is [.zed/tasks.json](.zed/tasks.json). Agents should inspect the selected task and run its command from this directory. Keep command changes in that file. Do not start deployment or hardware tasks as part of verification.
+
+Other tasks include `Setup`, `Lint`, `Format check`, `Test`, `Package`.
