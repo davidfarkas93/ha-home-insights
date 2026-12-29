@@ -40,5 +40,23 @@
     "cwd": "$ZED_WORKTREE_ROOT",
     "allow_concurrent_runs": false,
     "reveal": "always"
+  },
+  {
+    "label": "Workflow · Review changes",
+    "command": "git status --short --branch && git diff --stat && git diff --cached --stat",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Workflow · Context",
+    "command": "git branch --show-current && git log -1 --format=%h && cat AGENTS.md",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Workflow · Architecture",
+    "command": "cat WORKFLOW.md",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "allow_concurrent_runs": false
   }
 ]

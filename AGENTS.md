@@ -32,3 +32,5 @@ Production installation and a Core restart are separate from a passing local tes
 Open Zed’s task picker and run `Verify` for the standard check. The command source is [.zed/tasks.json](.zed/tasks.json). Agents should inspect the selected task and run its command from this directory. Keep command changes in that file. Do not start deployment or hardware tasks as part of verification.
 
 Other tasks include `Setup`, `Lint`, `Format check`, `Test`, `Package`.
+
+See the [architecture and verification decision](WORKFLOW.md). Use the Workflow tasks in [.zed/tasks.json](.zed/tasks.json) to review context and changes.
